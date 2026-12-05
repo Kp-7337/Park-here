@@ -8,12 +8,12 @@
 ## Phase 1 — Setup, Django, PostgreSQL & Authentication
 - [x] Initialize Git repository (`main` baseline + `phase-1-setup` branch)
 - [x] Configure `.gitignore`, `.env.example`, `README.md`, and `PROGRESS.md`
-- [x] Create `backend/.venv` with Python `3.14.7` and install pinned dependencies (`ruff check` passed)
-- [ ] Verify PostgreSQL `17.12` (`park_here` DB + `btree_gist` extension) and run migrations *(blocked: awaiting local `.env` DB credentials & `park_here` database creation)*
+- [x] Create `backend/.venv` with Python `3.14.7` and install pinned dependencies (`pip check` & `ruff check` passed)
+- [x] Verify PostgreSQL `17.12` (`park_here` DB + `btree_gist` `1.7` extension verified) and run all Django migrations (`manage.py migrate`: OK)
 - [x] Implement `accounts` app (`User` with `CUSTOMER`/`OWNER`/`ADMIN` roles, Argon2 hashing, JWT auth, password reset, `Vehicle`, `Notification`) and initial migrations (`0001_initial`, `0002_enable_btree_gist`)
-- [x] Configure `drf-spectacular` OpenAPI schema (`/api/schema/`, `/api/docs/`)
+- [x] Configure `drf-spectacular` OpenAPI schema (`/api/schema/` 200, `/api/docs/` 200, `/api/health/` 200)
 - [x] Scaffold Angular 21 workspace (`frontend/`) under Node `22.23.5` with strict TypeScript, ESLint, Prettier, `ngx-translate` (`en`/`gu`) — `ng build`, `ng test` (2/2), `eslint`, and `prettier` all passed
-- [ ] Run backend `pytest` auth/role tests against PostgreSQL *(blocked on `.env` DB credentials)*
+- [x] Run backend `pytest` auth/role tests against PostgreSQL (`7/7 passed`)
 
 ## Phase 2 — Design System, Homepage, Search & Listing
 - [ ] Design tokens, SCSS architecture, animations, `en` & `gu` translations
