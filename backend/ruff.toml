@@ -1,0 +1,7 @@
+target-version = "py314"
+line-length = 100
+exclude = [".venv", "migrations"]
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

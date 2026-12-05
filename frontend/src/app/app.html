@@ -1,0 +1,23 @@
+<header class="ph-shell-header">
+  <div class="ph-brand">
+    <span class="ph-logo-mark" aria-hidden="true">P</span>
+    <div>
+      <h1>{{ 'APP.BRAND' | translate }}</h1>
+      <p class="ph-tagline">{{ 'APP.TAGLINE' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="ph-lang-switch" role="group" aria-label="Language switcher">
+    <button type="button" [class.active]="currentLang() === 'en'" (click)="setLanguage('en')">
+      {{ 'APP.LANG_EN' | translate }}
+    </button>
+    <button type="button" [class.active]="currentLang() === 'gu'" (click)="setLanguage('gu')">
+      {{ 'APP.LANG_GU' | translate }}
+    </button>
+  </div>
+</header>
+
+<main class="ph-shell-main">
+  <p class="ph-status">{{ 'APP.STATUS_READY' | translate }}</p>
+  <router-outlet />
+</main>
