@@ -2,7 +2,7 @@
 
 **Find Your Slot. Book Your Space. Park Smart.**
 
-PARK HERE is an independent commercial smart parking reservation, operator management, and platform administration web application built with Django REST Framework, PostgreSQL, and Angular.
+PARK HERE is an independent commercial smart parking reservation, operator management, and platform administration web application built with Django REST Framework, PostgreSQL, and React + Vite + Tailwind CSS.
 
 ---
 
@@ -10,7 +10,6 @@ PARK HERE is an independent commercial smart parking reservation, operator manag
 
 - **Python:** `3.14.7` (or `3.12+`)
 - **Node.js:** `22.23.5` (Node 22 LTS) & **npm** `11.7.0`
-- **Angular CLI:** `21.x`
 - **PostgreSQL:** `17.x` with the `btree_gist` extension enabled on the `park_here` database
 - **Git:** `2.40+`
 
@@ -65,16 +64,20 @@ OpenAPI documentation:
 
 ---
 
-## Frontend Setup & Run (Angular 21, Port `4200`)
+## Frontend Setup & Run (React + TypeScript + Vite + Tailwind CSS, Port `4200`)
 
 ### Windows / Linux / macOS
 ```bash
 cd frontend
 npm install
-npx ng serve --port 4200
+npm run dev
 ```
 
 Application URL: `http://localhost:4200`
+
+### Vercel Deployment Notes (Frontend)
+- Configuration file: `frontend/vercel.json` (Vite framework, `npm run build`, output directory `dist`, SPA fallback rewrite for React Router).
+- Set Vercel Project **Root Directory** to `frontend` and configure `VITE_API_BASE_URL` to your deployed backend API URL (never store backend secrets in `VITE_*` variables).
 
 ---
 
@@ -90,7 +93,9 @@ ruff check .
 ### Frontend
 ```bash
 cd frontend
-npm test
+npm run typecheck
 npm run lint
-npx prettier --check "src/**/*.{ts,html,scss,json}"
+npm run format:check
+npm test
+npm run build
 ```

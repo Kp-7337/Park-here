@@ -12,11 +12,11 @@
 - [x] Verify PostgreSQL `17.12` (`park_here` DB + `btree_gist` `1.7` extension verified) and run all Django migrations (`manage.py migrate`: OK)
 - [x] Implement `accounts` app (`User` with `CUSTOMER`/`OWNER`/`ADMIN` roles, Argon2 hashing, JWT auth, password reset, `Vehicle`, `Notification`) and initial migrations (`0001_initial`, `0002_enable_btree_gist`)
 - [x] Configure `drf-spectacular` OpenAPI schema (`/api/schema/` 200, `/api/docs/` 200, `/api/health/` 200)
-- [x] Scaffold Angular 21 workspace (`frontend/`) under Node `22.23.5` with strict TypeScript, ESLint, Prettier, `ngx-translate` (`en`/`gu`) — `ng build`, `ng test` (2/2), `eslint`, and `prettier` all passed
 - [x] Run backend `pytest` auth/role tests against PostgreSQL (`7/7 passed`)
+- [x] Migrate frontend (`frontend/`) on `phase-1-react-migration` to React `19.3.1` + TypeScript (`strict`) + Vite `8.4.1` + Tailwind CSS `4.3.5` + React Router `7.18.7` + Lucide React `1.88.0` + Axios `1.22.0` + lightweight `I18nContext` (`en`/`gu`) + `frontend/vercel.json` — `typecheck`, `eslint`, `prettier`, `vitest`, and `vite build` verified
 
 ## Phase 2 — Design System, Homepage, Search & Listing
-- [ ] Design tokens, SCSS architecture, animations, `en` & `gu` translations
+- [ ] Tailwind CSS design tokens, React components & animations, `en` & `gu` translations
 - [ ] Homepage sections (navbar, hero search, How It Works, Features, Popular locations, Benefits, Testimonials, FAQ, footer)
 - [ ] Find Parking search, filters, sorting, list & Leaflet/OpenStreetMap view
 

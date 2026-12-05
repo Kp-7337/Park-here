@@ -114,9 +114,10 @@ d:\Park Here\
 │   │   ├── payments/           # Razorpay, Refunds, QR Tickets, ReportLab PDF Receipts
 │   │   └── analytics/          # Owner/Admin analytics, DSA inspection endpoints, seed_demo_data
 │   └── tests/                  # pytest-django unit, integration, concurrency, and DSA cross-check suites
-└── frontend/                   # Angular 21 standalone, strict TS, SCSS, CDK, Chart.js, Leaflet, ngx-translate (en, gu)
-    ├── package.json | eslint.config.js | .prettierrc
-    └── src/app/{core,shared,features}/
+└── frontend/                   # React 19 + strict TS + Vite + Tailwind CSS v4 + React Router + Lucide + Axios + Chart.js + Leaflet + I18nContext (en, gu)
+    ├── package.json | vite.config.ts | tsconfig.json | eslint.config.js | .prettierrc | vercel.json
+    ├── public/i18n/{en.json,gu.json}
+    └── src/{api,components,config,context,hooks,pages}/
 ```
 
 ### 2. PostgreSQL Data Model (`btree_gist` Extension Enabled)
@@ -140,21 +141,21 @@ d:\Park Here\
 ### 4. Phase Breakdown & Acceptance Checks
 | Phase | Scope & Deliverables | Acceptance Checks |
 |---|---|---|
-| **Phase 1** | Git init & branching, local PostgreSQL 17 (`localhost:5432`, `btree_gist`), Python `3.14.7` `backend/.venv` (Django/DRF/JWT/Argon2/Spectacular/ruff), Node.js `22 LTS` Angular 21 (`ESLint`/`Prettier`/`ngx-translate`), auth APIs on port `8000`, frontend on port `4200`, `PROGRESS.md`, `.env.example`, `README.md`. | `pytest` auth & role-permission tests pass; `ng build` & `ng test` pass under Node 22 LTS; `/api/docs/` serves OpenAPI schema. |
-| **Phase 2** | PARK HERE commercial design system (SCSS tokens, animations, EN/GU i18n, original PARK HERE branding & assets), Homepage (all required sections), Find Parking search & listing with Leaflet/OSM map, filters, sort, list/map toggle. | Location filter/sort API tests pass; zero non-commercial/academic strings; UI screenshots verified at 360px, 768px, 1280px. |
+| **Phase 1** | Git init & branching, local PostgreSQL 17 (`localhost:5432`, `btree_gist`), Python `3.14.7` `backend/.venv` (Django/DRF/JWT/Argon2/Spectacular/ruff), Node.js `22 LTS` React + TypeScript + Vite + Tailwind CSS + React Router + Lucide + Axios (`ESLint`/`Prettier`/`I18nContext`), auth APIs on port `8000`, frontend on port `4200`, `frontend/vercel.json`, `PROGRESS.md`, `.env.example`, `README.md`. | `pytest` auth & role-permission tests pass; `tsc --noEmit`, `eslint`, `prettier`, `vitest`, and `vite build` pass under Node 22 LTS; `/api/docs/` serves OpenAPI schema. |
+| **Phase 2** | PARK HERE commercial design system (Tailwind CSS tokens, transitions, EN/GU `I18nContext`, original PARK HERE branding & assets), Homepage (all required sections), Find Parking search & listing with Leaflet/OSM map, filters, sort, list/map toggle. | Location filter/sort API tests pass; zero non-commercial/academic strings; UI screenshots verified at 360px, 768px, 1280px. |
 | **Phase 3** | Parking Details page, zone & slot grid, time-window availability API with ETag polling (15–30s), interactive slot picker & price estimator. | ETag 304 + overlap-blocking API tests pass; responsive UI verified at 3 widths. |
 | **Phase 4** | Atomic booking service + DB `ExclusionConstraint`, hold expiry, PARK HERE QR ticket generation, PARK HERE branded ReportLab PDF receipt, Customer Dashboard (bookings, cancel, vehicles, QR, notifications, profile). | Concurrent double-booking test rejects 2nd booking; QR & PDF endpoints verified; UI screenshots verified. |
 | **Phase 5** | Owner registration/login + commercial operator portal adapting all 8 legacy operational views (Dashboard, Slots, Walk-in Entry, Exit & Billing, Waiting Queues, Search, Navigation, Reports) + QR verification; unpublished until Admin-approved. | Cross-owner isolation tests return 403/404; UI verified at 360px, 768px, 1280px. |
 | **Phase 6** | Super Admin dashboard: platform KPIs, user/owner management, location approve/reject workflow, transactions, reviews, complaints, analytics charts, system settings. | Non-admin requests blocked (403); approval toggles public listing; UI verified at 3 widths. |
 | **Phase 7** | Billing, Razorpay Test Mode order + server-side HMAC verification + webhook (credentials in `.env`), cancellation refund policy engine, notifications. | Valid vs tampered Razorpay signature tests, refund tier tests, and notification trigger tests pass. |
 | **Phase 8** | Pure Python `backend/dsa/` modules (0 Django imports, 0 banned stdlib modules) wired into owner endpoints & UI: Linked List, BST vs Linear Search, Bubble/Insertion Sort, FIFO & Priority Queues, LIFO Undo, Graph BFS/DFS/Dijkstra. | DSA unit tests + stdlib cross-checks pass; AST/import test enforces zero banned imports; UI verified. |
-| **Phase 9** | Full `pytest-django` + Angular test suite, OpenAPI schema export, Postman collection export, commercial `seed_demo_data` verification (zero academic branding), `docs/ARCHITECTURE.md`, `docs/DSA_MAPPING.md`, linters, optimisation. | All backend/frontend tests, `ruff`, `eslint`, `prettier`, builds, brand/copy audit, and Postman collection checks pass. |
+| **Phase 9** | Full `pytest-django` + React Vitest suite, OpenAPI schema export, Postman collection export, commercial `seed_demo_data` verification (zero academic branding), `docs/ARCHITECTURE.md`, `docs/DSA_MAPPING.md`, linters, optimisation, Vercel Vite readiness. | All backend/frontend tests, `ruff`, `tsc --noEmit`, `eslint`, `prettier`, builds, brand/copy audit, and Postman collection checks pass. |
 
 ### 5. Confirmed Environment, Product Decisions & Remaining Prerequisites
-1. **Specification Baseline:** Proceed strictly with **Prompt A** as the complete specification. Do not assume `docs/prompts/B..E` exist.
-2. **PostgreSQL 17.12 (`localhost:5432`):** Locally installed and verified accepting connections (`psql (PostgreSQL) 17.12`). `btree_gist 1.7` is user-reported enabled in `postgres` (not yet agent-queried due to password auth). **Remaining prerequisite:** Provide/configure local PostgreSQL credentials and a dedicated `park_here` database (with `CREATE EXTENSION IF NOT EXISTS btree_gist;`) in `.env` during Phase 1.
+1. **Specification Baseline:** Proceed strictly with **Prompt A** as the complete specification, with the approved frontend stack override to **React + TypeScript + Vite + Tailwind CSS + React Router + Lucide React + Axios** (using lightweight `I18nContext` over `public/i18n/{en,gu}.json`). Do not assume `docs/prompts/B..E` exist.
+2. **PostgreSQL 17.12 (`localhost:5432`):** Locally installed and verified accepting connections (`psql (PostgreSQL) 17.12`), with `btree_gist 1.7` verified inside `park_here`.
 3. **Runtime Versions (Verified):**
    - **Backend:** Use **Python 3.14.7** (`C:\Users\Asus\AppData\Local\Programs\Python\Python314\python.exe`) for `backend/.venv`.
-   - **Frontend:** Use **Node.js v22.23.5** + **npm 11.7.0** + **Angular CLI 21.0.4** (verified clean).
-4. **Ports & Payments:** Django backend on port `8000` (free), Angular frontend on port `4200` (free), and **Razorpay Test Mode only** with credentials stored securely in `.env` (gitignored; `.env.example` committed; deterministic signature verification in `pytest`). **Remaining prerequisite:** Razorpay Test Mode keys in `.env` before Phase 7 testing.
+   - **Frontend:** Use **Node.js v22.23.5** + **npm 11.7.0** + **React 19.3.1** + **Vite 8.4.1** + **Tailwind CSS 4.3.5**.
+4. **Ports, Vercel & Payments:** Django backend on port `8000` (free), Vite frontend on port `4200` (free), `frontend/vercel.json` configured for Vite SPA routing, and **Razorpay Test Mode only** with credentials stored securely in `.env` (gitignored; `.env.example` committed; deterministic signature verification in `pytest`). **Remaining prerequisite:** Razorpay Test Mode keys in `.env` before Phase 7 testing.
 5. **Product & Legacy Governance:** **PARK HERE** is an independent commercial product with consistent **PARK HERE** branding and zero college/university/academic affiliation. `legacy/` remains strictly read-only and untouched as a technical reference.
